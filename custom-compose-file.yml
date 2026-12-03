@@ -9,8 +9,10 @@ services:
         ENV_VARIABLE: ${ENV_VARIABLE}
         NEXT_PUBLIC_ENV_VARIABLE: ${NEXT_PUBLIC_ENV_VARIABLE}
     restart: always
-    ports:
-      - 3002
+    PORT: "3002"
+      HOSTNAME: "0.0.0.0"     # critical for Next standalone; default can bind localhost
+    expose:
+      - "3002"
       
     # labels:
     #   - traefik.enable=true
